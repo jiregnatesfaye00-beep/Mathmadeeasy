@@ -1,0 +1,265 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathMadeEasy — Universal Math Solver &amp; Owner Suite</title>
+    <meta name="description" content="MathMadeEasy — Step-by-step AI math solver for Algebra, Calculus, Trigonometry, and Statistics with Yearly Pro plans.">
+    <meta name="keywords" content="MathMadeEasy, math solver, calculus solver, integral solver, Ethiopia math app">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <meta name="googlebot" content="index, follow">
+    <link rel="canonical" href="https://jiregnatesfaye00-beep.github.io/Mathmadeeasy/">
+
+    <!-- PWA Manifest & Theme -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#4f46e5">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content="MathMadeEasy — Universal Math Solver">
+    <meta property="og:description" content="Solve math problems step-by-step with a sticky symbol toolbar.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jiregnatesfaye00-beep.github.io/Mathmadeeasy/">
+    <meta property="og:site_name" content="MathMadeEasy">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "MathMadeEasy",
+      "url": "https://jiregnatesfaye00-beep.github.io/Mathmadeeasy/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "description": "Step-by-step AI math solver for Algebra, Calculus, Trigonometry, and Statistics.",
+      "author": {
+        "@type": "Person",
+        "name": "Jiregna Tesfaye Humnesa"
+      }
+    }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    },
+                    boxShadow: {
+                        card: '0 10px 30px -12px rgba(15, 23, 42, 0.08)',
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body { font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; }
+        .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .toast-enter { animation: toastIn 0.2s ease-out forwards; }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+
+    <!-- Top Status Banner -->
+    <div class="bg-slate-900 text-slate-200 text-xs px-4 py-2 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold border border-emerald-400/30">Ready</span>
+                <span>Official Account Holder: <strong id="banner-owner-name">Jiregna Tesfaye Humnesa</strong></span>
+            </div>
+            <span id="pro-status-pill" class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 font-semibold">Guest: 5/5 Free Chances Left</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <img src="./icon-192.png" alt="MathMadeEasy icon" class="w-9 h-9 rounded-2xl object-cover shrink-0 border border-slate-200">
+                    <div class="min-w-0">
+                        <h1 class="font-display font-extrabold text-lg text-slate-900 leading-tight truncate">MathMadeEasy</h1>
+                        <p id="header-owner-subtitle" class="text-[11px] text-slate-500 truncate">Owner: Jiregna Tesfaye Humnesa</p>
+                    </div>
+                </div>
+                <div class="sm:hidden text-[11px] font-bold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-full shrink-0" id="mobile-quota-pill">Guest: 5/5</div>
+            </div>
+
+            <nav aria-label="Primary Navigation" class="flex items-center gap-2 w-full sm:w-auto">
+                <button type="button" data-nav="solver" class="nav-btn flex-1 sm:flex-initial px-3 py-2 rounded-xl text-xs font-bold bg-brand-600 text-white cursor-pointer whitespace-nowrap">Solver</button>
+                <button type="button" data-nav="upgrade" class="nav-btn flex-1 sm:flex-initial px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer whitespace-nowrap">Yearly Pro</button>
+                <button type="button" id="header-admin-btn" data-nav="admin" class="nav-btn relative flex-1 sm:flex-initial px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                    <span>Admin</span>
+                    <span id="admin-unread-badge" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold items-center justify-center">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
+        <section id="view-solver" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-8 space-y-6">
+                <div class="bg-white rounded-3xl shadow-card border border-slate-200 p-4 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div>
+                            <h2 class="font-display font-bold text-xl text-slate-900">Step-by-Step Math Solver</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">Connected to your Render backend for step-by-step solutions.</p>
+                        </div>
+                        <span id="desktop-quota-pill" class="hidden sm:inline-flex px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-100 text-xs font-bold">Guest: 5/5 Free Chances Left</span>
+                    </div>
+
+                    <textarea id="problem-input" rows="4" placeholder="Type any math problem here, e.g. 3x - 7 = 14 or Derivative of x^2 + 3x..." class="w-full rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none transition"></textarea>
+
+                    <div class="mt-4 flex flex-wrap items-center gap-2">
+                        <button type="button" id="solve-btn" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:bg-slate-300 text-white text-sm font-bold inline-flex items-center gap-2 cursor-pointer">
+                            <i data-lucide="wand-2" class="w-4 h-4"></i>
+                            <span>Solve &amp; Explain</span>
+                        </button>
+                        <button type="button" id="clear-btn" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold cursor-pointer">Clear</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl shadow-card border border-slate-200 p-4 sm:p-6">
+                    <h3 class="font-display font-bold text-base text-slate-900 mb-3">Answer &amp; Explanation</h3>
+                    <div id="solution-output" class="text-sm text-slate-700 leading-relaxed whitespace-pre-wrap bg-slate-50 rounded-2xl p-4 border border-slate-200 min-h-[140px]">Enter a math problem above and click "Solve &amp; Explain".</div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-4 space-y-6">
+                <div class="bg-white rounded-3xl shadow-card border border-slate-200 p-5 space-y-3">
+                    <h3 class="font-display font-bold text-base text-slate-900">Installable App (PWA)</h3>
+                    <p class="text-xs text-slate-600">On Android Chrome, tap the menu (⋮) → <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
+                    <button type="button" id="install-pwa-btn" class="hidden w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">Install MathMadeEasy App</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-upgrade" class="hidden bg-white rounded-3xl shadow-card border border-slate-200 p-6 space-y-3">
+            <h2 class="font-display font-bold text-xl text-slate-900">Yearly Pro Plans</h2>
+            <p class="text-xs text-slate-600">Beginner: 100 ETB / $2.00 • Student: 150 ETB / $2.50 • Detailed: 170 ETB / $2.50. Support Telegram: <strong>0996609800</strong>.</p>
+        </section>
+
+        <section id="view-admin" class="hidden bg-white rounded-3xl shadow-card border border-slate-200 p-6 space-y-3">
+            <h2 class="font-display font-bold text-xl text-slate-900">Owner Admin</h2>
+            <p class="text-xs text-slate-600">Backend URL: <code class="font-mono">https://mathmadeeasy-bakend-6.onrender.com</code></p>
+        </section>
+    </main>
+
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <script>
+        (function () {
+            'use strict';
+            const API_BASE = 'https://mathmadeeasy-bakend-6.onrender.com';
+            const USED_KEY = 'mme_guest_used';
+            const LIMIT = 5;
+
+            function getUsed() {
+                const n = Number(localStorage.getItem(USED_KEY) || 0);
+                return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+            }
+            function refreshQuota() {
+                const left = Math.max(0, LIMIT - getUsed());
+                document.getElementById('pro-status-pill').textContent = 'Guest: ' + left + '/' + LIMIT + ' Free Chances Left';
+                document.getElementById('desktop-quota-pill').textContent = 'Guest: ' + left + '/' + LIMIT + ' Free Chances Left';
+                document.getElementById('mobile-quota-pill').textContent = 'Guest: ' + left + '/' + LIMIT;
+                document.getElementById('solve-btn').disabled = left <= 0;
+            }
+            function toast(msg) {
+                const box = document.getElementById('toast-container');
+                const el = document.createElement('div');
+                el.className = 'toast-enter rounded-2xl bg-slate-900 text-white px-4 py-3 text-xs font-semibold shadow-lg';
+                el.textContent = msg;
+                box.appendChild(el);
+                setTimeout(function () { el.remove(); }, 3200);
+            }
+
+            document.querySelectorAll('.nav-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const target = btn.getAttribute('data-nav');
+                    ['solver', 'upgrade', 'admin'].forEach(function (v) {
+                        document.getElementById('view-' + v).classList.toggle('hidden', v !== target);
+                    });
+                });
+            });
+
+            document.getElementById('clear-btn').addEventListener('click', function () {
+                document.getElementById('problem-input').value = '';
+            });
+
+            document.getElementById('solve-btn').addEventListener('click', async function () {
+                const used = getUsed();
+                if (used >= LIMIT) {
+                    toast('All 5/5 free guest chances used. Upgrade to Yearly Pro.');
+                    refreshQuota();
+                    return;
+                }
+                const problem = document.getElementById('problem-input').value.trim();
+                if (!problem) { toast('Enter a math problem first.'); return; }
+                const out = document.getElementById('solution-output');
+                out.textContent = 'Solving...';
+                try {
+                    const res = await fetch(API_BASE + '/api/solve', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ problem: problem, level: 'Beginner' })
+                    });
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.error || 'Server error');
+                    out.textContent = data.answer || 'No explanation returned.';
+                    localStorage.setItem(USED_KEY, String(used + 1));
+                    refreshQuota();
+                } catch (err) {
+                    out.textContent = 'Could not reach Render backend: ' + err.message;
+                }
+            });
+
+            let deferredPrompt = null;
+            window.addEventListener('beforeinstallprompt', function (e) {
+                e.preventDefault();
+                deferredPrompt = e;
+                document.getElementById('install-pwa-btn').classList.remove('hidden');
+            });
+            document.getElementById('install-pwa-btn').addEventListener('click', async function () {
+                if (!deferredPrompt) return;
+                deferredPrompt.prompt();
+                await deferredPrompt.userChoice;
+                deferredPrompt = null;
+            });
+
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function () {
+                    navigator.serviceWorker.register('./sw.js').catch(function () {});
+                });
+            }
+
+            refreshQuota();
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        })();
+    </script>
+</body>
+</html>
+```
