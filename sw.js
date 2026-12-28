@@ -1,5 +1,6 @@
-const CACHE_NAME = 'mathmadeeasy-v1';
-const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+
+const CACHE_NAME = 'mathmadeeasy-v2';
+const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './math-toolbar.js'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
